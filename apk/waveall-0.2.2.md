@@ -1,1 +1,0 @@
-FM-Fix: WaveAll weckt den FM-Empfänger selbst (vorher kein Ton, solange das Originalradio nicht geöffnet war) und schickt Schritt, Seek und Suchlauf direkt an den Empfänger (vorher fand der Suchlauf nur den aktuellen Sender).
