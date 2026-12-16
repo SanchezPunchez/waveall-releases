@@ -1,7 +1,10 @@
 name: Release
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, z. B. 0.2.0 (APK muss als apk/waveall-<version>.apk im Repo liegen)'
+        required: true
 permissions:
   contents: write
 jobs:
@@ -13,9 +16,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v="${GITHUB_REF_NAME#v}"
+          v="${{ inputs.version }}"
           f="apk/waveall-$v.apk"
           test -f "$f" || { echo "$f fehlt"; exit 1; }
           notes="apk/waveall-$v.md"
           [ -f "$notes" ] || notes=/dev/null
-          gh release create "$GITHUB_REF_NAME" "$f" --title "WaveAll $v" --notes-file "$notes"
+          gh release create "v$v" --target main "$f" --title "WaveAll $v" --notes-file "$notes"
